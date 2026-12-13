@@ -1,7 +1,7 @@
 # Flashing And First WiFi Setup
 
 These steps cover PerryFi-class Wemos D1 mini boards, generic ESP-12F modules,
-and ESP-01 modules connected to the host over USB serial.
+Olimex MOD-WIFI-ESP8266 and ESP-01 modules connected over USB serial.
 
 ## Prerequisites
 
@@ -20,6 +20,11 @@ works through the USB serial bridge.
 Use `esp01_1m` for common 1 MB ESP-01 modules or `esp01` for older 512 KB
 modules. The ESP-01 targets disable PerryFi RTS/CTS support at compile time
 because normal ESP-01 modules do not expose the PerryFi flow-control pins.
+
+For the AgonLight2 UEXT connector, use `modwifi_agon` with the 2 MB Olimex
+MOD-WIFI-ESP8266. It uses QOUT flash mode, no RTS/CTS and exact UART rates
+instead of the PCW divisor aliases. Keep a verified full backup of the
+original flash before replacing ESP-AT.
 
 ## Build And Flash
 
@@ -45,6 +50,17 @@ For an ESP-12F:
 pio run -e esp12f
 UPLOAD_PORT=/dev/ttyUSB0 pio run -e esp12f -t upload
 ```
+
+For the Olimex MOD-WIFI-ESP8266, build the image at
+`.pio/build/modwifi_agon/firmware.bin` and upload via a USB serial adapter:
+
+```sh
+pio run -e modwifi_agon
+pio run -e modwifi_agon -t upload --upload-port /dev/ttyUSB0
+```
+
+After WiFi setup, leave the module at 9600 8N1 and select PerryNet in
+GEOBENCH under System > Settings > Network.
 
 To select a serial port explicitly:
 

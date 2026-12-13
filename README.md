@@ -90,6 +90,12 @@ There are also `esp01_1m` and `esp01` builds for ESP-01 modules. Those targets
 disable PerryFi RTS/CTS support at compile time because a normal ESP-01 exposes
 only UART TX/RX plus GPIO0/GPIO2.
 
+For the Olimex MOD-WIFI-ESP8266 on the AgonLight2 UEXT port, build with
+`pio run -e modwifi_agon`. This profile uses 2 MB flash in QOUT mode, exact
+UART rates (default 9600 8N1), and no RTS/CTS. See
+[GEOBENCH networking](https://github.com/salvogendut/geobench/blob/main/docs/AGON_NETWORK.md)
+for the host setup and board checks.
+
 ## Protocol Summary
 
 PerryNet uses SLIP-framed binary messages:
