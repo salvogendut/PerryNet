@@ -24,6 +24,10 @@ extern "C" {
 #define PERRYN_HAS_RTSCTS 1
 #endif
 
+#ifndef PERRYN_EXACT_BAUD
+#define PERRYN_EXACT_BAUD 0
+#endif
+
 #ifndef D7
 #define D7 13
 #endif
@@ -284,6 +288,9 @@ size_t boundedStrLen(const char *value, size_t maxLen) {
 }
 
 uint32_t actualBaud(uint32_t requested) {
+#if PERRYN_EXACT_BAUD
+  return requested;
+#else
   // The PCW CPS8256 baud clock is PIT-derived, so some useful host-side
   // profiles need aliases to the closest exact PCW divisor.
   if (requested == 19200UL) {
@@ -293,6 +300,7 @@ uint32_t actualBaud(uint32_t requested) {
     return 41667UL; // divisor 3, used by GEOBENCH Telnet's fast pull mode
   }
   return requested;
+#endif
 }
 
 void setHardwareFlow(bool enabled) {
